@@ -6,7 +6,7 @@ Interactive GPU fluid with volumetric rendering.
 
 A grid-based fluid running entirely on the GPU. Walls, destructible blocks and a draggable crate act as solid boundaries, and the crate pushes the smoke around.
 
-**Demo:** [Live demo scenes]()
+**Demo:** [Live demo scenes](https://berkyesildurak.com/experiments)
 
 ## Technical notes
 
