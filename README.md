@@ -1,6 +1,6 @@
 ﻿# Real-Time 3D Smoke Simulation
 
-![Real-Time 3D Smoke Simulation](docs/thumbnail.png)
+[![Real-Time 3D Smoke Simulation](docs/thumbnail.png)](https://berkyesildurak.com/experiments/smoke-simulation)
 
 Interactive GPU fluid with volumetric rendering.
 
