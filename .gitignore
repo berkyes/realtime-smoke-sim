@@ -1,0 +1,40 @@
+# ---- Dependencies (restored with `npm install`) ----
+node_modules/
+
+# ---- Blender backups / autosaves ----
+*.blend1
+*.blend2
+*.blend@
+
+
+# ---- Python ----
+__pycache__/
+*.pyc
+
+# ---- OS / editor ----
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# ---- Secrets / env ----
+.env
+.env.*
+*.key
+*.pem
+
+# ---- AI / assistant working files (kept locally, not published) ----
+HANDOVER.md
+explanation.md
+codex_*.log
+*prompt*.txt
+*prompts.txt
+_common.txt
+verification.json
+
+# ---- Thumbnails (README image lives in docs/) ----
+thumbnail/
+
+# ---- Reference playable (not needed to run) ----
+reference/

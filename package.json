@@ -1,0 +1,1 @@
+{"name":"real-time-3d-smoke-simulation","description":"Real-Time 3D Smoke Simulation: interactive GPU fluid with volumetric rendering","private":true,"type":"module","devDependencies":{"esbuild":"^0.24.0","three":"^0.169.0"}}

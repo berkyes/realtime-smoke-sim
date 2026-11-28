@@ -1,0 +1,26 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Map viewer</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#111}#info{position:fixed;left:8px;top:8px;color:#fff;font:12px monospace;white-space:pre}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+</head><body><div id="info"></div>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const r = new THREE.WebGLRenderer({ antialias: true }); r.setSize(innerWidth, innerHeight); r.setPixelRatio(devicePixelRatio); document.body.appendChild(r.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x222233);
+scene.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), 0.04).texture;
+scene.add(new THREE.AmbientLight(0xffffff, 1)); const dl = new THREE.DirectionalLight(0xffffff, 3); dl.position.set(0, 15, 30); scene.add(dl);
+const cam = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, 0.1, 500); cam.position.set(0, 4, 30);
+const oc = new OrbitControls(cam, r.domElement); oc.target.set(0, 4, 0); oc.update();
+const params = new URLSearchParams(location.search);
+new GLTFLoader().load('assets/map/map.gltf', g => {
+  const root = g.scene; scene.add(root); window.root = root; window.gltf = g;
+  const mixer = new THREE.AnimationMixer(root); if (!params.has('noanim')) mixer.clipAction(g.animations[0]).play(); window.mixer = mixer;
+  const lines = []; root.updateMatrixWorld(true);
+  root.traverse(o => { const b = new THREE.Box3().setFromObject(o); if (o.isMesh) lines.push(o.name.padEnd(16) + ' ' + ['min', b.min, 'max', b.max].map(v => v.isVector3 ? v.toArray().map(x => x.toFixed(2)).join(',') : v).join(' ')); });
+  document.getElementById('info').textContent = lines.join('\n');
+  const clock = new THREE.Clock(); r.setAnimationLoop(() => { mixer.update(clock.getDelta()); r.render(scene, cam); });
+});
+</script></body></html>
